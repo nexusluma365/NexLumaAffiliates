@@ -39,18 +39,6 @@ dialog .eyebrow{color:#7A5E2E}
 .lead{margin:0;font-size:18px;line-height:1.6;color:rgba(255,255,255,.82);text-wrap:pretty}
 .bg-navy,.bg-navy-rev{background:linear-gradient(180deg,#061029 0%,#0D2558 50%,#061029 100%)}
 .bg-navy-glow{background:radial-gradient(70% 55% at 50% 45%,rgba(30,79,163,.55) 0%,rgba(30,79,163,0) 70%),#061029}
-.step-glass{position:relative;border-radius:28px;padding:32px 28px;display:flex;flex-direction:column;gap:16px;color:#fff;
-  background:linear-gradient(160deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.05) 100%);
-  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
-  border:1px solid rgba(255,255,255,.18);border-top:3px solid #E2C68E;
-  box-shadow:0 30px 60px -30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.22)}
-.step-glass.accent{border:1.5px solid rgba(226,198,142,.75);border-top:3px solid #E2C68E;background:linear-gradient(160deg,rgba(226,198,142,.16) 0%,rgba(255,255,255,.05) 100%)}
-.step-glass .num{font-size:72px;font-weight:800;letter-spacing:-.06em;line-height:.9;color:#E2C68E;text-shadow:0 8px 30px rgba(226,198,142,.25)}
-.step-glass h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;color:#fff}
-.step-glass p{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.8)}
-@media (max-width:900px),(pointer:coarse){.step-glass{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
-@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.step-glass{background:rgba(20,45,100,.85)}}
-.orb{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,var(--c),transparent)}
 .accent-card{box-shadow:inset 0 0 0 2px #C9A96E,0 34px 70px -36px rgba(0,0,0,.6) !important}
 .wrap{max-width:1180px;margin:0 auto}
 .center{display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -223,7 +211,6 @@ dialog.apply::backdrop{background:rgba(3,10,30,.78);-webkit-backdrop-filter:blur
 <a class="navlink" href="#about">About</a>
 <a class="navlink" href="#products">Products</a>
 <a class="navlink" href="#commissions">Commissions</a>
-<a class="navlink" href="#how">How It Works</a>
 <a class="navlink" href="#faq">FAQ</a>
 </div>
 <button type="button" class="btn btn-gold" data-apply style="font-size:13px;font-weight:700;letter-spacing:0;padding:11px 18px;min-height:44px">Become an Affiliate</button>
@@ -380,26 +367,6 @@ dialog.apply::backdrop{background:rgba(3,10,30,.78);-webkit-backdrop-filter:blur
 <button type="button" class="btn btn-light btn-lg" data-apply style="margin-top:30px">BECOME AN AFFILIATE <span aria-hidden="true">→</span></button>
 </div>
 <svg aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none" style="position:absolute;left:0;bottom:-1px;width:100%;height:90px;display:block;z-index:2"><polygon points="0,10 100,0 100,10" fill="#061029"/></svg>
-</section>
-
-<!-- 5 · HOW IT WORKS -->
-<section id="how" class="bg-navy-rev" style="position:relative;overflow:clip;isolation:isolate;padding:100px 28px 120px;scroll-margin-top:70px">
-<span class="orb" aria-hidden="true" style="width:580px;height:580px;left:6%;top:34%;--c:rgba(56,110,230,.55);z-index:-1"></span>
-<span class="orb" aria-hidden="true" style="width:520px;height:520px;left:42%;top:52%;--c:rgba(226,198,142,.32);z-index:-1"></span>
-<span class="orb" aria-hidden="true" style="width:600px;height:600px;right:4%;top:28%;--c:rgba(36,86,200,.5);z-index:-1"></span>
-<div class="wrap" style="display:flex;flex-direction:column;gap:44px">
-<div class="center" style="gap:16px">
-<span class="eyebrow">HOW IT WORKS</span>
-<h2 class="h2">Four Steps to Your First Commission.</h2>
-</div>
-<ol class="grid" style="list-style:none;margin:0;padding:0;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px">
-<li class="lift step-glass"><span class="num">01</span><h3>Explore Our Products</h3><p>Compare offers, prices, and commission rates.</p></li>
-<li class="lift step-glass"><span class="num">02</span><h3>Apply to Become an Affiliate</h3><p>Tell us who you are and pick a product. It takes a minute.</p></li>
-<li class="lift step-glass"><span class="num">03</span><h3>Get Approved &amp; Onboarded</h3><p>We review your application and email your onboarding instructions.</p></li>
-<li class="lift step-glass accent"><span class="num">04</span><h3>Promote &amp; Earn</h3><p>Share your tracking link and earn on qualifying sales.</p></li>
-</ol>
-<div class="center"><button type="button" class="btn btn-gold btn-lg" data-apply>START WITH STEP 1 <span aria-hidden="true">→</span></button></div>
-</div>
 </section>
 
 <!-- 6 · WHO SHOULD JOIN -->
