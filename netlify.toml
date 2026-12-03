@@ -1,0 +1,39 @@
+# Netlify deployment for the Nexus Luma Affiliate Partner Hub.
+# The site is static (public/); applications go through netlify/functions/apply.mjs
+# to the Google Sheet. Set SHEETS_WEBHOOK_URL and SHEETS_WEBHOOK_SECRET in
+# Netlify → Site configuration → Environment variables.
+
+[build]
+  publish = "public"
+  command = "echo 'No build step: publishing public/'"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# The page asks /api/products for the catalog; serve the exported file.
+# (Regenerate it with:  python3 server.py export-products)
+[[redirects]]
+  from = "/api/products"
+  to = "/products.json"
+  status = 200
+
+# The Python admin dashboard can't run on Netlify; keep its URLs closed.
+[[redirects]]
+  from = "/admin/*"
+  to = "/404.html"
+  status = 404
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000"
+
+[[headers]]
+  for = "/products.json"
+  [headers.values]
+    Cache-Control = "public, max-age=300"

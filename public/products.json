@@ -1,0 +1,54 @@
+{
+ "products": [
+  {
+   "id": "prd_smartcredit",
+   "name": "Smart Credit Method",
+   "brand": "Smart Credit Method™",
+   "category": "Credit Education",
+   "price_cents": 9700,
+   "commission_bps": 5000,
+   "commission_verified": false,
+   "gross_cents": 4850,
+   "summary": "From confused by their credit report to confidently disputing inaccurate items on their own, with ready-to-use letters, video training, and a step-by-step plan.",
+   "details": "A $97, one-time digital system that teaches people to review their credit reports and dispute information that's inaccurate, on their own. Includes 20 editable dispute letter templates, the step-by-step playbook, \"Show Me How\" video training, a response guide and timeline, a tracking spreadsheet, and checklists. Education only: not a credit repair service, and no guaranteed results.",
+   "image_url": "/assets/products/smart-credit-method.webp",
+   "learn_more_url": "https://smartcreditmethod.com/",
+   "affiliate_platform": "ClickBank"
+  },
+  {
+   "id": "prd_rentready_digital",
+   "name": "RentReady Digital Book",
+   "brand": "RentReady Education",
+   "category": "Real Estate Education",
+   "price_cents": 3999,
+   "commission_bps": 3800,
+   "commission_verified": false,
+   "gross_cents": 1520,
+   "summary": "From unsure where to start to rental-application ready: readers learn what landlords look for, how to strengthen their credit, and the steps toward owning a home.",
+   "details": "Teaches readers how to understand and improve their credit, get ready to apply for a home, learn what landlords look for, and take steps toward buying a home. Delivered digitally.",
+   "image_url": "/assets/products/prd_rentready_digital.webp",
+   "learn_more_url": "",
+   "affiliate_platform": "ClickBank"
+  },
+  {
+   "id": "prd_b58629f654b2",
+   "name": "AI Skills Remote Income Bundle",
+   "brand": "Nexus Luma",
+   "category": "AI & Digital Skills",
+   "price_cents": 19700,
+   "commission_bps": 5000,
+   "commission_verified": false,
+   "gross_cents": 9850,
+   "summary": "From curious about AI to building real business systems: chatbots, voice AI assistants, automations, and websites that help businesses save time, capture leads, and respond faster.",
+   "details": "A digital training bundle on building AI systems for businesses: voice AI assistants, website chatbots, APIs and integrations, automations, Google Sheets systems, sales funnels, lead capture, client communication, and pricing structures, with guides, templates, and step-by-step training.",
+   "image_url": "/assets/products/prd_b58629f654b2.webp",
+   "learn_more_url": "",
+   "affiliate_platform": "ClickBank"
+  }
+ ],
+ "site": {
+  "privacy_url": "",
+  "terms_url": "",
+  "contact_email": ""
+ }
+}

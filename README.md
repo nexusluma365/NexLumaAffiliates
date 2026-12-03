@@ -26,6 +26,33 @@ To create the first owner account, either:
 
 Then open http://127.0.0.1:8000 and sign in at http://127.0.0.1:8000/admin.
 
+## Deploying on Netlify
+
+Netlify hosts static sites plus small serverless functions. It can't run `server.py` or keep its database. On Netlify the hub runs like this:
+
+| Piece | On Netlify |
+|---|---|
+| Website | `public/`, served as static files (see `netlify.toml`) |
+| Product catalog | `public/products.json`, served at `/api/products` |
+| Applications | `netlify/functions/apply.mjs`. It validates the form and saves each application to the Google Sheet. The form only shows success after the sheet confirms the save. |
+| Admin | Your **Google Sheet** ("Affiliates 2026"). It has the color-coded Status dropdown. The Python admin dashboard only runs where `server.py` runs. |
+
+**One-time setup in Netlify:** go to Site configuration → Environment variables and add:
+
+- `SHEETS_WEBHOOK_URL`: your Apps Script web-app URL (ends in `/exec`)
+- `SHEETS_WEBHOOK_SECRET`: the same value as `WEBHOOK_SECRET` in the script's Script Properties
+
+Then click **Deploys → Trigger deploy**.
+
+**When products change:** edit them in the local admin, then run
+
+```bash
+python3 server.py export-products   # rewrites public/products.json and copies product images
+git add public && git commit -m "Update products" && git push
+```
+
+Netlify redeploys automatically after each push.
+
 ## Settings (`.env`)
 
 Every setting is listed in [.env.example](.env.example). Secrets live only in `.env` or the server's environment and are never sent to the browser.

@@ -983,7 +983,38 @@ def cli_sync_sheet():
     print(f"Done: {ok}/{len(ids)} applications synced.")
 
 
+def cli_export_products():
+    """Write public/products.json (what /api/products returns) for static hosting such as Netlify.
+    Uploaded product images are copied into public/assets/products/ so the static site can serve them."""
+    import shutil
+    init_db()
+    out_dir = os.path.join(PUBLIC, "assets", "products")
+    os.makedirs(out_dir, exist_ok=True)
+    with db() as c:
+        rows = c.execute("SELECT * FROM products WHERE active = 1 ORDER BY sort_order, name").fetchall()
+    products = []
+    for r in rows:
+        p = public_product(r)
+        m = UPLOAD_RE.match(r["image_path"] or "")
+        if m:
+            ext = m.group(1).rsplit(".", 1)[1]
+            name = f"{r['id']}.{ext}"
+            shutil.copyfile(os.path.join(UPLOAD_DIR, m.group(1)), os.path.join(out_dir, name))
+            p["image_url"] = f"/assets/products/{name}"
+        products.append(p)
+    payload = {"products": products,
+               "site": {"privacy_url": env("PRIVACY_URL", ""), "terms_url": env("TERMS_URL", ""),
+                        "contact_email": env("PUBLIC_CONTACT_EMAIL", "")}}
+    with open(os.path.join(PUBLIC, "products.json"), "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=1, ensure_ascii=False)
+    print(f"Wrote public/products.json with {len(products)} products:")
+    for p in products:
+        print(f"  {p['id']:24} {p['name']}  {money(p['price_cents'])}  {pct(p['commission_bps'])}  image={p['image_url'] or '-'}")
+
+
 def main():
+    if len(sys.argv) >= 2 and sys.argv[1] == "export-products":
+        return cli_export_products()
     if len(sys.argv) >= 2 and sys.argv[1] == "sync-sheet":
         return cli_sync_sheet()
     if len(sys.argv) >= 2 and sys.argv[1] == "create-user":
