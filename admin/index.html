@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Partner Admin — Nexus Luma</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<style>
+[hidden]{display:none !important}
+body{margin:0;background:#FAF8F3;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;color:#1D1D1F}
+a{color:inherit}
+button,select,input,textarea{font:inherit}
+:focus-visible{outline:3px solid #C9A96E;outline-offset:2px;border-radius:8px}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:700;letter-spacing:.03em;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap}
+.btn-dark{background:#000;color:#fff}.btn-dark:hover{background:#2C2C2F}
+.btn-gold{background:#E2C68E;color:#000}.btn-gold:hover{background:#F2DDB0}
+.btn-ghost{background:#fff;color:#000;box-shadow:inset 0 0 0 1px #DDD6C8}.btn-ghost:hover{background:#F4F1EA}
+.btn-red{background:#fff;color:#B3261E;box-shadow:inset 0 0 0 1px #E8B4B0}.btn-red:hover{background:#FBEAE8}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:6px}
+.tab{border:0;background:transparent;color:rgba(255,255,255,.7);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer}
+.tab[aria-selected=true]{background:#E2C68E;color:#000}
+.banner{border-radius:16px;padding:14px 18px;font-size:14px;line-height:1.55;background:#FFF4DC;color:#5C4513;border:1px solid #F0DDAE}
+.banner code{background:rgba(0,0,0,.06);padding:1px 6px;border-radius:6px;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{background:#fff;border:0;border-radius:18px;padding:16px 18px;text-align:left;cursor:pointer;box-shadow:0 14px 30px -24px rgba(30,22,10,.4);display:flex;flex-direction:column;gap:4px}
+.tile[aria-pressed=true]{background:#141416;color:#fff}
+.tile .n{font-size:32px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.tile .l{font-size:12px;font-weight:700;letter-spacing:.08em;color:#6E6E73;text-transform:uppercase}
+.tile[aria-pressed=true] .l{color:#E2C68E}
+.card{background:#fff;border-radius:22px;box-shadow:0 24px 50px -36px rgba(30,22,10,.45)}
+.pad{padding:20px 22px}
+.h{margin:0;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#6E6E73}
+.bp{display:grid;grid-template-columns:minmax(140px,260px) 1fr 48px;gap:14px;align-items:center;font-size:14px}
+.bp .t{height:22px;border-radius:0 6px 6px 0;background:rgba(0,0,0,.05);position:relative}
+.bp .f{position:absolute;inset:0 auto 0 0;background:#B8914F;border-radius:0 6px 6px 0}
+.bp b{text-align:right;font-variant-numeric:tabular-nums}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.in,.sel{padding:10px 14px;border-radius:999px;border:1px solid #DDD6C8;background:#fff;font-size:14px}
+.in{flex:1 1 240px;max-width:380px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#6E6E73;font-weight:700;padding:13px 14px;border-bottom:1px solid #EEE9DF;background:#FCFBF8;white-space:nowrap}
+td{padding:13px 14px;border-bottom:1px solid #F2EEE6;vertical-align:top}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr[aria-selected=true]{background:#FBF6EC}
+.muted{color:#6E6E73}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-new{background:#F2E9D6;color:#7A5E2E}.s-under_review{background:#E8EEF8;color:#2F4F86}.s-approved{background:#E4F2E7;color:#22693A}
+.s-rejected{background:#F6E6E4;color:#9A2A22}.s-onboarding{background:#EFE7F7;color:#5C3D8A}.s-active{background:#141416;color:#E2C68E}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:20px;align-items:start}
+@media (max-width:1150px){.layout{grid-template-columns:1fr}.panel{position:static !important}}
+@media (max-width:760px){.hide-sm{display:none}}
+.panel{position:sticky;top:20px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:8px 12px;font-size:14px;margin:0}
+.kv dt{color:#6E6E73;font-weight:600}.kv dd{margin:0;word-break:break-word}
+.kv a{color:#7A5E2E;font-weight:600}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6E6E73;display:flex;flex-direction:column;gap:6px}
+.lbl input,.lbl select,.lbl textarea,.fsel,textarea{width:100%;box-sizing:border-box;border:1px solid #DDD6C8;border-radius:12px;padding:10px 12px;background:#fff;font-size:14px;color:#1D1D1F;text-transform:none;letter-spacing:0;font-weight:400}
+textarea{min-height:84px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.chk input{width:18px;height:18px;accent-color:#000}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px;color:#515154}
+.prow{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;padding:14px 18px;border-bottom:1px solid #F2EEE6;cursor:pointer}
+.prow:hover,.prow[aria-selected=true]{background:#FBF6EC}
+.thumb{width:72px;height:48px;border-radius:10px;background:#141416;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#E2C68E;font-weight:800}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.badge{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.b-ok{background:#E4F2E7;color:#22693A}.b-warn{background:#F2E9D6;color:#7A5E2E}.b-off{background:#EEE;color:#555}
+.err{color:#B3261E;font-size:12px;font-weight:600;text-transform:none;letter-spacing:0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#141416;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;z-index:20;box-shadow:0 18px 40px -16px rgba(0,0,0,.6)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+</style>
+</head>
+<body>
+<header style="background:#0B0B10;color:#fff">
+<div class="wrap" style="padding-top:18px;padding-bottom:18px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<div style="display:flex;align-items:center;gap:14px">
+<span style="width:40px;height:40px;border-radius:50%;border:1.5px solid #E2C68E;color:#E2C68E;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">NL</span>
+<div style="display:flex;flex-direction:column;line-height:1.2"><span style="font-size:13px;font-weight:700;letter-spacing:.12em">NEXUS LUMA</span><span style="font-size:12px;color:rgba(255,255,255,.6)">Partner admin</span></div>
+</div>
+<nav class="tabs" role="tablist" aria-label="Admin sections">
+<button class="tab" role="tab" data-tab="apps" aria-selected="true">Applications</button>
+<button class="tab" role="tab" data-tab="products" aria-selected="false">Products</button>
+<button class="tab" role="tab" data-tab="team" aria-selected="false" hidden>Team</button>
+</nav>
+<div style="display:flex;gap:12px;align-items:center;font-size:13px">
+<span data-me style="color:rgba(255,255,255,.75)"></span>
+<button class="btn btn-ghost" type="button" id="logout">Sign out</button>
+</div>
+</div>
+</header>
+
+<main class="wrap" style="padding-top:24px;padding-bottom:60px;display:flex;flex-direction:column;gap:18px">
+<div data-banners style="display:flex;flex-direction:column;gap:10px"></div>
+
+<!-- APPLICATIONS -->
+<section data-pane="apps" style="display:flex;flex-direction:column;gap:18px">
+<div class="tiles" data-tiles role="group" aria-label="Filter by stage"></div>
+<div class="card pad" style="display:flex;flex-direction:column;gap:12px"><h2 class="h">Applications by product</h2><div data-byproduct style="display:flex;flex-direction:column;gap:8px"></div></div>
+<div class="toolbar">
+<input class="in" id="q" type="search" placeholder="Search name or email…" aria-label="Search applicants">
+<select class="sel" id="fProduct" aria-label="Filter by product"><option value="">All products</option></select>
+<select class="sel" id="fStatus" aria-label="Filter by status"><option value="">All statuses</option></select>
+<span class="muted" data-count style="font-size:13px"></span>
+<a class="btn btn-gold" data-export href="/api/admin/export.csv" style="margin-left:auto">Export CSV</a>
+</div>
+<div class="layout">
+<div class="card" style="overflow:hidden">
+<table><thead><tr><th>Name</th><th class="hide-sm">Email</th><th>Product</th><th class="hide-sm">Commission</th><th class="hide-sm">Applied</th><th>Status</th></tr></thead><tbody data-rows></tbody></table>
+<p data-empty class="muted" style="padding:50px 20px;text-align:center;margin:0" hidden>No applications match.</p>
+</div>
+<aside class="card panel" data-apppanel><p class="muted" style="margin:0">Select an application to review it.</p></aside>
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section data-pane="products" hidden style="display:flex;flex-direction:column;gap:18px">
+<div class="toolbar"><h2 style="margin:0;font-size:24px;font-weight:800;letter-spacing:-.03em">Products</h2><span class="muted" style="font-size:13px">Changes show on the public site immediately.</span><button class="btn btn-dark" type="button" data-newproduct style="margin-left:auto">+ Add product</button></div>
+<div class="layout">
+<div class="card" style="overflow:hidden" data-plist></div>
+<aside class="card panel" data-prodpanel><p class="muted" style="margin:0">Select a product to edit it.</p></aside>
+</div>
+</section>
+
+<!-- TEAM -->
+<section data-pane="team" hidden style="display:flex;flex-direction:column;gap:18px">
+<h2 style="margin:0;font-size:24px;font-weight:800;letter-spacing:-.03em">Team</h2>
+<p class="muted" style="margin:0;font-size:14px">Owner: everything, including team. Admin: applications, products, and emails. Reviewer: view and update applications.</p>
+<div class="layout">
+<div class="card" style="overflow:hidden"><table><thead><tr><th>Email</th><th>Role</th><th class="hide-sm">Last sign-in</th><th>Status</th></tr></thead><tbody data-users></tbody></table></div>
+<aside class="card panel">
+<h3 class="h">Add a team member</h3>
+<form data-adduser style="display:flex;flex-direction:column;gap:12px">
+<label class="lbl">Email<input name="email" type="email" required></label>
+<label class="lbl">Name<input name="name"></label>
+<label class="lbl">Role<select name="role"><option value="reviewer">Reviewer</option><option value="admin">Admin</option><option value="owner">Owner</option></select></label>
+<label class="lbl">Temporary password (12+ characters)<input name="password" type="password" minlength="12" required autocomplete="new-password"></label>
+<button class="btn btn-dark" type="submit" style="align-self:flex-start">Add member</button>
+</form>
+</aside>
+</div>
+</section>
+</main>
+
+<script>
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const el = (tag, attrs = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v === undefined || v === null || v === false) continue;
+      if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v === true ? '' : v);
+    }
+    kids.flat().forEach(c => c != null && n.append(c instanceof Node ? c : document.createTextNode(c)));
+    return n;
+  };
+  const usd = c => '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const pct = b => (b / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }) + '%';
+  const dt = s => s ? new Date(s).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : '—';
+  const safe = u => { if (!u) return null; try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : null; } catch (e) { return null; } };
+  const toast = m => { const t = el('div', { class: 'toast', role: 'status', text: m }); document.body.append(t); setTimeout(() => t.remove(), 2600); };
+  const RANK = { reviewer: 1, admin: 2, owner: 3 };
+
+  async function api(path, opts = {}) {
+    const headers = { Accept: 'application/json', ...(opts.headers || {}) };
+    if (opts.method && opts.method !== 'GET') headers['X-Requested-With'] = 'nl-admin';
+    if (opts.json !== undefined) { headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify(opts.json); }
+    const r = await fetch(path, { method: opts.method || 'GET', headers, body: opts.body, cache: 'no-store' });
+    if (r.status === 401) { location.href = '/admin/login'; throw new Error('Signed out'); }
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(d.error || ('HTTP ' + r.status)); e.data = d; throw e; }
+    return d;
+  }
+
+  let ME, STATUSES, CONFIG, APPS = [], PRODUCTS = [], USERS = [];
+  let stage = 'all', selApp = null, selProd = null;
+  const can = role => RANK[ME.role] >= RANK[role];
+
+  /* ---------- tabs ---------- */
+  function showTab(t) {
+    $$('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+    $$('[data-pane]').forEach(p => { p.hidden = p.dataset.pane !== t; });
+    if (t === 'team') loadUsers();
+  }
+  $$('[data-tab]').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+  /* ---------- banners ---------- */
+  function renderBanners() {
+    const box = $('[data-banners]'); box.replaceChildren();
+    const add = (...kids) => box.append(el('div', { class: 'banner', role: 'status' }, ...kids));
+    const code = t => el('code', { text: t });
+    const n = CONFIG.email_notifications, o = CONFIG.onboarding_emails;
+    if (!n.configured) add(el('strong', { text: 'New-application emails are off. ' }), 'Applications are still saved here. To get an email for each one, set ', ...n.missing.flatMap((m, i) => [i ? ', ' : '', code(m)]), ' in your .env file and restart.');
+    if (!o.configured && n.configured) add(el('strong', { text: 'Onboarding emails are off. ' }), 'Set ', ...o.missing.flatMap((m, i) => [i ? ', ' : '', code(m)]), ' to enable them.');
+    const gs = CONFIG.google_sheets;
+    if (gs && !gs.configured) add(el('strong', { text: 'Google Sheet sync is off. ' }), 'Applications are saved here but not copied to your sheet. Set ', ...gs.missing.flatMap((m, i) => [i ? ', ' : '', code(m)]), ' in .env and restart (see google-apps-script/SETUP.md).');
+    if (!CONFIG.privacy_url_set) add(el('strong', { text: 'No privacy policy linked. ' }), 'The application form collects personal data. Set ', code('PRIVACY_URL'), ' before going live.');
+    if (!CONFIG.cookie_secure && location.protocol === 'https:') add(el('strong', { text: 'Secure cookies are off. ' }), 'Set ', code('COOKIE_SECURE=1'), ' when serving over HTTPS.');
+  }
+
+  /* ---------- applications ---------- */
+  const STAGES = [
+    ['all', 'Total applications', a => true],
+    ['new', 'New', a => a.status === 'new'],
+    ['approved_all', 'Approved applicants', a => ['approved', 'onboarding', 'active'].includes(a.status)],
+    ['awaiting', 'Awaiting onboarding', a => a.status === 'approved' && !a.onboarding_sent_at],
+    ['active', 'Active partners', a => a.status === 'active'],
+  ];
+  async function loadApps() { APPS = (await api('/api/admin/applications')).applications; renderApps(); }
+
+  function renderApps() {
+    $('[data-tiles]').replaceChildren(...STAGES.map(([k, l, f]) => el('button', {
+      class: 'tile', type: 'button', 'aria-pressed': String(stage === k), onclick: () => { stage = k; renderApps(); }
+    }, el('span', { class: 'n', text: String(APPS.filter(f).length) }), el('span', { class: 'l', text: l }))));
+
+    const counts = {}; APPS.forEach(a => { counts[a.product_id] = (counts[a.product_id] || 0) + 1; });
+    const max = Math.max(1, ...Object.values(counts));
+    const byp = PRODUCTS.map(p => [p, counts[p.id] || 0]).sort((a, b) => b[1] - a[1]);
+    $('[data-byproduct]').replaceChildren(...(byp.length ? byp.map(([p, n]) => el('div', { class: 'bp', title: `${p.name}: ${n}` },
+      el('span', { text: p.name + (p.active ? '' : ' (inactive)') }),
+      el('span', { class: 't', 'aria-hidden': 'true' }, el('span', { class: 'f', style: `width:${(n / max * 100).toFixed(1)}%` })),
+      el('b', { text: String(n) }))) : [el('p', { class: 'muted', style: 'margin:0', text: 'No products yet.' })]));
+
+    const fp = $('#fProduct'), fs = $('#fStatus'), q = $('#q').value.trim().toLowerCase();
+    const f = STAGES.find(s => s[0] === stage)[2];
+    const list = APPS.filter(a => f(a) && (!fp.value || a.product_id === fp.value) && (!fs.value || a.status === fs.value)
+      && (!q || (a.full_name + ' ' + a.email).toLowerCase().includes(q)));
+    $('[data-count]').textContent = `${list.length} of ${APPS.length}`;
+    $('[data-rows]').replaceChildren(...list.map(a => {
+      const tr = el('tr', { tabindex: '0', 'aria-selected': String(selApp === a.id) },
+        el('td', {}, el('b', { text: a.full_name })),
+        el('td', { class: 'hide-sm', text: a.email }),
+        el('td', { text: a.product_name }),
+        el('td', { class: 'hide-sm', text: pct(a.commission_bps_snapshot) }),
+        el('td', { class: 'hide-sm', style: 'white-space:nowrap', text: new Date(a.created_at).toLocaleDateString() }),
+        el('td', {}, el('span', { class: 'pill s-' + a.status, text: STATUSES[a.status] })));
+      const pick = () => { selApp = a.id; renderApps(); };
+      tr.addEventListener('click', pick);
+      tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+      return tr;
+    }));
+    $('[data-empty]').hidden = list.length > 0;
+    renderAppPanel();
+  }
+
+  function renderAppPanel() {
+    const p = $('[data-apppanel]'); p.replaceChildren();
+    const a = APPS.find(x => x.id === selApp);
+    if (!a) { p.append(el('p', { class: 'muted', style: 'margin:0', text: 'Select an application to review it.' })); return; }
+    const url = safe(a.profile_url);
+    const renamed = a.product_name !== a.product_name_snapshot;
+    p.append(
+      el('div', { style: 'display:flex;justify-content:space-between;gap:12px;align-items:flex-start' },
+        el('div', {}, el('div', { style: 'font-size:22px;font-weight:800;letter-spacing:-.02em', text: a.full_name }),
+          el('a', { href: 'mailto:' + a.email, style: 'font-size:14px;color:#7A5E2E;font-weight:600', text: a.email })),
+        el('span', { class: 'pill s-' + a.status, text: STATUSES[a.status] })),
+      el('dl', { class: 'kv' },
+        el('dt', { text: 'Product' }), el('dd', {}, a.product_name, renamed ? el('div', { class: 'muted', style: 'font-size:12px', text: 'Applied as: ' + a.product_name_snapshot }) : null),
+        el('dt', { text: 'Terms applied' }), el('dd', { text: `${usd(a.price_cents_snapshot)} · ${pct(a.commission_bps_snapshot)}` }),
+        el('dt', { text: 'Profile' }), el('dd', {}, url ? el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', text: a.profile_url }) : el('span', { class: 'muted', text: 'Not provided' })),
+        el('dt', { text: 'Applied' }), el('dd', { text: dt(a.created_at) }),
+        el('dt', { text: 'Consent' }), el('dd', { text: dt(a.consent_at) }),
+        el('dt', { text: 'Onboarding' }), el('dd', { text: a.onboarding_sent_at ? 'Email sent ' + dt(a.onboarding_sent_at) : 'Not sent' }),
+        el('dt', { text: 'Google Sheet' }), el('dd', {}, (() => { const l = (a.sheet_syncs || []).slice(-1)[0]; if (!l) return el('span', { class: 'muted', text: 'Not sent yet' }); const c = l.status === 'synced' ? '#22693A' : l.status === 'failed' ? '#9A2A22' : '#7A5E2E'; return el('span', { style: 'color:' + c + ';font-weight:600', title: l.detail, text: (l.status === 'synced' ? '✓ Synced' : l.status === 'failed' ? '✕ Failed' : 'Not configured') + ' · ' + dt(l.at) }); })())));
+
+    const quick = el('div', { style: 'display:flex;flex-wrap:wrap;gap:8px' });
+    if (['new', 'under_review', 'rejected'].includes(a.status)) quick.append(el('button', { class: 'btn btn-dark', type: 'button', onclick: () => setApp(a.id, { status: 'approved' }, 'Approved') }, '✓ Approve'));
+    if (a.status === 'new') quick.append(el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => setApp(a.id, { status: 'under_review' }, 'Marked under review') }, 'Mark under review'));
+    if (a.status !== 'rejected') quick.append(el('button', { class: 'btn btn-red', type: 'button', onclick: () => { if (confirm(`Reject ${a.full_name}?`)) setApp(a.id, { status: 'rejected' }, 'Rejected'); } }, 'Reject'));
+    if (a.status === 'onboarding') quick.append(el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => setApp(a.id, { status: 'active' }, 'Marked active') }, 'Mark active'));
+    p.append(quick);
+
+    if (['approved', 'onboarding'].includes(a.status)) {
+      const ok = CONFIG.onboarding_emails.configured, allowed = can('admin');
+      const why = !allowed ? 'Admins and owners can send onboarding emails.'
+        : !ok ? 'Email is not configured. Missing: ' + CONFIG.onboarding_emails.missing.join(', ') + '.'
+        : !a.has_onboarding_url ? 'This product has no onboarding link yet. The email will say instructions follow separately.' : '';
+      p.append(el('div', { style: 'display:flex;flex-direction:column;gap:6px;background:#FAF8F3;border-radius:14px;padding:12px 14px' },
+        el('button', { class: 'btn btn-gold', type: 'button', disabled: !ok || !allowed, style: 'align-self:flex-start', onclick: async e => {
+          if (!confirm(`Send the onboarding email for ${a.product_name} to ${a.email}?`)) return;
+          e.currentTarget.disabled = true;
+          try { await api(`/api/admin/applications/${a.id}/onboarding-email`, { method: 'POST' }); toast('Onboarding email sent'); }
+          catch (err) { toast(err.message); }
+          await loadApps();
+        } }, a.onboarding_sent_at ? 'Resend onboarding email' : 'Send onboarding email'),
+        why ? el('span', { class: 'muted', style: 'font-size:12.5px;line-height:1.45', text: why }) : null,
+        el('span', { class: 'muted', style: 'font-size:12px;line-height:1.45', text: 'Approval is not an affiliate-platform registration and not a sale.' })));
+    }
+
+    const sel = el('select', { class: 'fsel', id: 'apStatus' }, ...Object.entries(STATUSES).map(([k, v]) => { const o = el('option', { value: k, text: v }); if (k === a.status) o.selected = true; return o; }));
+    const notes = el('textarea', { id: 'apNotes', maxlength: '4000', placeholder: 'Private notes…' }); notes.value = a.admin_notes || '';
+    p.append(el('label', { class: 'lbl', for: 'apStatus' }, 'Status', sel), el('label', { class: 'lbl', for: 'apNotes' }, 'Notes', notes),
+      el('button', { class: 'btn btn-dark', type: 'button', style: 'align-self:flex-start', onclick: () => setApp(a.id, { status: sel.value, admin_notes: notes.value }, 'Saved') }, 'Save changes'));
+
+    p.append(el('div', { style: 'border-top:1px solid #EEE9DF;padding-top:12px;display:flex;flex-direction:column;gap:8px' },
+      el('h3', { class: 'h', text: 'History' }),
+      el('ul', { class: 'list' }, ...a.history.slice().reverse().map(h => el('li', { text: `${dt(h.at)} — ${h.from_status ? STATUSES[h.from_status] + ' → ' : 'Submitted as '}${STATUSES[h.to_status]}${h.actor ? ' by ' + h.actor : ''}${h.note ? ' (' + h.note + ')' : ''}` })))));
+    if (a.emails.length) p.append(el('div', { style: 'display:flex;flex-direction:column;gap:8px' }, el('h3', { class: 'h', text: 'Emails' }),
+      el('ul', { class: 'list' }, ...a.emails.slice().reverse().map(m => el('li', { text: `${dt(m.at)} — ${m.kind === 'onboarding' ? 'Onboarding' : 'New-application notice'}: ${m.status.replace('_', ' ')}${m.detail ? ' (' + m.detail + ')' : ''}` })))));
+  }
+  async function setApp(id, body, ok) {
+    try { await api('/api/admin/applications/' + id, { method: 'PATCH', json: body }); toast(ok); } catch (e) { toast('Save failed: ' + e.message); }
+    await loadApps();
+  }
+  ['#q', '#fProduct', '#fStatus'].forEach(s => $(s).addEventListener('input', renderApps));
+
+  /* ---------- products ---------- */
+  async function loadProducts() {
+    PRODUCTS = (await api('/api/admin/products')).products;
+    const fp = $('#fProduct'), cur = fp.value;
+    fp.replaceChildren(el('option', { value: '', text: 'All products' }), ...PRODUCTS.map(p => el('option', { value: p.id, text: p.name })));
+    fp.value = cur;
+    renderProducts();
+  }
+  function renderProducts() {
+    $('[data-plist]').replaceChildren(...PRODUCTS.map(p => {
+      const row = el('div', { class: 'prow', tabindex: '0', 'aria-selected': String(selProd === p.id) },
+        el('div', { class: 'thumb' }, p.image_path ? el('img', { src: p.image_path, alt: '' }) : p.name.slice(0, 2).toUpperCase()),
+        el('div', { style: 'display:flex;flex-direction:column;gap:4px;min-width:0' },
+          el('b', { style: 'font-size:16px', text: p.name }),
+          el('span', { class: 'muted', style: 'font-size:13px', text: `${p.category} · ${usd(p.price_cents)} · ${pct(p.commission_bps)} → ${usd(p.gross_cents)}/sale · ${p.application_count} application${p.application_count === 1 ? '' : 's'}` }),
+          el('span', { class: 'mono muted', text: p.id })),
+        el('div', { style: 'display:flex;flex-direction:column;gap:6px;align-items:flex-end' },
+          el('span', { class: 'badge ' + (p.active ? 'b-ok' : 'b-off'), text: p.active ? 'Active' : 'Inactive' }),
+          el('span', { class: 'badge ' + (p.commission_verified ? 'b-ok' : 'b-warn'), text: p.commission_verified ? 'Rate verified' : 'Rate proposed' })));
+      const pick = () => { selProd = p.id; renderProducts(); };
+      row.addEventListener('click', pick);
+      row.addEventListener('keydown', e => { if (e.key === 'Enter') pick(); });
+      return row;
+    }));
+    renderProdPanel();
+  }
+  $('[data-newproduct]').addEventListener('click', () => { selProd = 'new'; renderProducts(); });
+
+  function renderProdPanel() {
+    const panel = $('[data-prodpanel]'); panel.replaceChildren();
+    const isNew = selProd === 'new';
+    const p = isNew ? { name: '', brand: '', category: '', price_cents: '', commission_bps: '', commission_verified: 0, summary: '', details: '',
+      learn_more_url: '', onboarding_url: '', affiliate_platform: 'ClickBank', active: 1, sort_order: 100 } : PRODUCTS.find(x => x.id === selProd);
+    if (!p) { panel.append(el('p', { class: 'muted', style: 'margin:0', text: 'Select a product to edit it.' })); return; }
+    const ro = !can('admin');
+    const inp = (name, label, val, attrs = {}) => el('label', { class: 'lbl' }, label, el('input', { name, value: val ?? '', disabled: ro, ...attrs }), el('span', { class: 'err', 'data-err': name }));
+    const ta = (name, label, val, max) => { const t = el('textarea', { name, maxlength: String(max), disabled: ro }); t.value = val || ''; return el('label', { class: 'lbl' }, label, t, el('span', { class: 'err', 'data-err': name })); };
+    const chk = (name, label, val) => el('label', { class: 'chk' }, el('input', { type: 'checkbox', name, checked: !!val, disabled: ro }), label);
+    const preview = el('div', { class: 'muted', style: 'font-size:13px' });
+    const form = el('form', { style: 'display:flex;flex-direction:column;gap:12px', novalidate: true },
+      el('h3', { style: 'margin:0;font-size:20px;font-weight:800', text: isNew ? 'Add product' : 'Edit product' }),
+      isNew ? null : el('span', { class: 'mono muted', text: 'Stable ID: ' + p.id + ' (never changes)' }),
+      inp('name', 'Product name', p.name, { required: true, maxlength: '120' }),
+      el('div', { class: 'grid2' }, inp('brand', 'Brand', p.brand, { maxlength: '80' }), inp('category', 'Category', p.category, { maxlength: '60' })),
+      el('div', { class: 'grid2' },
+        inp('price', 'Price (USD)', p.price_cents === '' ? '' : (p.price_cents / 100).toFixed(2), { inputmode: 'decimal' }),
+        inp('commission_pct', 'Commission %', p.commission_bps === '' ? '' : String(p.commission_bps / 100), { inputmode: 'decimal' })),
+      preview,
+      chk('commission_verified', 'Commission rate verified (removes the “Proposed” label)', p.commission_verified),
+      ta('summary', 'Transformation (shown on the product card)', p.summary, 300),
+      ta('details', 'Details (shown under Learn More)', p.details, 3000),
+      inp('learn_more_url', 'Learn More link (https://, optional)', p.learn_more_url, { type: 'url' }),
+      inp('onboarding_url', 'Affiliate onboarding link (sent to approved partners only)', p.onboarding_url, { type: 'url' }),
+      el('div', { class: 'grid2' }, inp('affiliate_platform', 'Affiliate platform', p.affiliate_platform, { maxlength: '60' }), inp('sort_order', 'Sort order', p.sort_order, { inputmode: 'numeric' })),
+      chk('active', 'Active (shown on the site and in the application form)', p.active),
+      ro ? el('p', { class: 'muted', style: 'margin:0;font-size:13px', text: 'Read-only: your role can view products but not edit them.' })
+        : el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' }, el('button', { class: 'btn btn-dark', type: 'submit' }, isNew ? 'Create product' : 'Save product'),
+            el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { selProd = null; renderProducts(); } }, 'Cancel')));
+    const upd = () => {
+      const pr = parseFloat(form.price.value), c = parseFloat(form.commission_pct.value);
+      preview.textContent = pr > 0 && c > 0 ? `Illustrative gross per sale: $${(Math.round(pr * c) / 100).toFixed(2)}` : '';
+    };
+    form.price.addEventListener('input', upd); form.commission_pct.addEventListener('input', upd); upd();
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); $$('[data-err]', form).forEach(x => { x.textContent = ''; });
+      const f = form.elements;
+      const body = { name: f.name.value, brand: f.brand.value, category: f.category.value, price: f.price.value, commission_pct: f.commission_pct.value,
+        commission_verified: f.commission_verified.checked, summary: f.summary.value, details: f.details.value, learn_more_url: f.learn_more_url.value.trim(),
+        onboarding_url: f.onboarding_url.value.trim(), affiliate_platform: f.affiliate_platform.value, sort_order: f.sort_order.value, active: f.active.checked };
+      try {
+        const d = await api(isNew ? '/api/admin/products' : '/api/admin/products/' + p.id, { method: isNew ? 'POST' : 'PATCH', json: body });
+        toast(isNew ? 'Product created. Add an image next.' : 'Product saved');
+        if (isNew) selProd = d.id;
+        await loadProducts(); renderApps();
+      } catch (err) {
+        if (err.data && err.data.fields) Object.entries(err.data.fields).forEach(([k, v]) => { const x = $(`[data-err="${k}"]`, form); if (x) x.textContent = v; });
+        toast(err.message);
+      }
+    });
+    panel.append(form);
+
+    if (!isNew && !ro) {
+      const file = el('input', { type: 'file', accept: 'image/png,image/jpeg,image/webp', style: 'font-size:13px' });
+      const up = el('button', { class: 'btn btn-ghost', type: 'button', onclick: async () => {
+        const fl = file.files[0]; if (!fl) return toast('Choose an image first');
+        if (fl.size > 5 * 1024 * 1024) return toast('Image must be under 5 MB');
+        try { await api(`/api/admin/products/${p.id}/image`, { method: 'POST', body: fl, headers: { 'Content-Type': fl.type || 'application/octet-stream' } }); toast('Image uploaded'); await loadProducts(); }
+        catch (err) { toast(err.message); }
+      } }, 'Upload image');
+      panel.append(el('div', { style: 'border-top:1px solid #EEE9DF;padding-top:14px;display:flex;flex-direction:column;gap:10px' },
+        el('h3', { class: 'h', text: 'Product image' }),
+        p.image_path ? el('img', { src: p.image_path, alt: '', style: 'width:100%;max-height:200px;object-fit:contain;background:#141416;border-radius:14px' }) : el('p', { class: 'muted', style: 'margin:0;font-size:13px', text: 'No image yet. The site shows a branded placeholder.' }),
+        el('span', { class: 'muted', style: 'font-size:12px', text: 'PNG, JPG or WebP, up to 5 MB. A 3:2 image with a transparent or dark background looks best.' }),
+        el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;align-items:center' }, file, up)));
+    }
+  }
+
+  /* ---------- team ---------- */
+  async function loadUsers() {
+    if (!can('owner')) return;
+    USERS = (await api('/api/admin/users')).users;
+    $('[data-users]').replaceChildren(...USERS.map(u => {
+      const role = el('select', { class: 'fsel', 'aria-label': 'Role for ' + u.email, disabled: u.id === ME.id }, ...['reviewer', 'admin', 'owner'].map(r => { const o = el('option', { value: r, text: r[0].toUpperCase() + r.slice(1) }); if (r === u.role) o.selected = true; return o; }));
+      role.addEventListener('change', () => updUser(u.id, { role: role.value }, 'Role updated'));
+      return el('tr', { style: 'cursor:default' },
+        el('td', {}, el('b', { text: u.email }), u.name ? el('div', { class: 'muted', style: 'font-size:12.5px', text: u.name }) : null, u.id === ME.id ? el('div', { class: 'muted', style: 'font-size:12px', text: '(you)' }) : null),
+        el('td', {}, role),
+        el('td', { class: 'hide-sm muted', text: dt(u.last_login_at) }),
+        el('td', {}, u.id === ME.id ? el('span', { class: 'badge b-ok', text: 'Active' }) :
+          el('button', { class: 'btn ' + (u.active ? 'btn-red' : 'btn-ghost'), type: 'button', onclick: () => updUser(u.id, { active: !u.active }, u.active ? 'Deactivated' : 'Reactivated') }, u.active ? 'Deactivate' : 'Reactivate')));
+    }));
+  }
+  async function updUser(id, body, ok) { try { await api('/api/admin/users/' + id, { method: 'PATCH', json: body }); toast(ok); } catch (e) { toast(e.message); } loadUsers(); }
+  $('[data-adduser]').addEventListener('submit', async e => {
+    e.preventDefault(); const form = e.currentTarget, f = form.elements;
+    try { await api('/api/admin/users', { method: 'POST', json: { email: f.email.value, name: f.namedItem('name').value, role: f.role.value, password: f.password.value } }); toast('Member added'); form.reset(); loadUsers(); }
+    catch (err) { toast(err.message); }
+  });
+
+  $('#logout').addEventListener('click', async () => { try { await api('/api/admin/logout', { method: 'POST' }); } finally { location.href = '/admin/login'; } });
+
+  /* ---------- boot ---------- */
+  (async () => {
+    const me = await api('/api/admin/me');
+    ME = me.user; STATUSES = me.statuses; CONFIG = me.config;
+    $('[data-me]').textContent = `${ME.email} · ${ME.role}`;
+    $('[data-tab="team"]').hidden = !can('owner');
+    if (!can('admin')) { $('[data-export]').hidden = true; $('[data-newproduct]').hidden = true; }
+    const fs = $('#fStatus'); Object.entries(STATUSES).forEach(([k, v]) => fs.append(el('option', { value: k, text: v })));
+    renderBanners();
+    await loadProducts();
+    await loadApps();
+  })().catch(e => { document.querySelector('main').prepend(el('div', { class: 'banner', text: 'Could not load the dashboard: ' + e.message })); });
+})();
+</script>
+</body>
+</html>
